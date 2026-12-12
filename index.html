@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14251d">
+  <title>FERMER VA TULKI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">🌾</span><span>FERMER <b>VA</b> TULKI</span></a>
+      <div class="top-stats">
+        <div class="stat"><span>🪙</span><strong id="coins">120</strong><small>Tanga</small></div>
+        <div class="stat"><span>🏆</span><strong id="level">1</strong><small>Daraja</small></div>
+        <button class="sound-btn" id="soundBtn" aria-label="Musiqa va tovushlarni yoqish/o‘chirish" title="Musiqa va tovushlar">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-row">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> FERMADAGI SARGUZASHT</div>
+          <h1>Kim <em>chaqqonroq?</em></h1>
+          <p class="subtitle">Tulki tovuqlarni olib qochmoqchi. Fermer esa fermasini himoya qiladi!</p>
+        </div>
+        <div class="mission-pill"><span>🎯</span><div><small>JORIY VAZIFA</small><b id="mission">2 ta tovuqni olib chiq</b></div></div>
+      </section>
+
+      <section class="game-layout">
+        <div class="game-card">
+          <div class="game-head">
+            <div><span class="live-dot"></span><b>FERMA MAYDONI</b><small> · OCHIQ YO‘LAK CHAP TOMONDA</small></div>
+            <div class="round-tag">BOSQICH <b id="round">01</b></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="game" width="960" height="540" aria-label="Fermer va tulki o'yin maydoni"></canvas>
+            <div class="game-overlay" id="startOverlay">
+              <div class="overlay-icon">🦊</div>
+              <h2>Rejaga tayyormisan?</h2>
+              <p>Tulkini boshqar, ochiq yo‘lakdan kir va tovuqlarni olib chiq!</p>
+              <button class="primary-btn" id="startBtn">O‘YINNI BOSHLASH <span>→</span></button>
+            </div>
+            <div class="toast" id="toast"></div>
+          </div>
+          <div class="game-controls">
+            <div class="control-hint"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> yoki strelkalar <small>Harakat</small></div>
+            <div class="control-hint"><span class="key">E</span> <small>Tovuqni olish</small></div>
+            <button class="pause-btn" id="pauseBtn">Ⅱ Pauza</button>
+          </div>
+          <div class="mobile-controls">
+            <div class="dpad">
+              <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+            </div>
+            <button class="action-btn" id="takeBtn">🐔 Olish</button>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <div class="panel progress-panel">
+            <div class="panel-title"><div><span class="panel-icon">📋</span><b>MISSIYA</b></div><span class="level-chip" id="progressText">0 / 2</span></div>
+            <p class="muted">Kerakli tovuqlarni olib, ochiq darvozadan chiqib ket.</p>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <div class="mission-line"><span>🐔 Olingan tovuqlar</span><b id="chickenCount">0 / 2</b></div>
+            <div class="mission-line"><span>🛡️ Fermer holati</span><b id="farmerState">Hushyor</b></div>
+            <div class="mission-line"><span>🦊 Tulki kuchi</span><b id="foxPower">1-daraja</b></div>
+          </div>
+
+          <div class="panel shop-panel">
+            <div class="panel-title"><div><span class="panel-icon">🛒</span><b>FERMER DO‘KONI</b></div><span class="shop-label">YANGILASH</span></div>
+            <p class="muted">Fermer yig‘gan tangalar bilan himoya vositalarini kuchaytiradi.</p>
+            <div class="upgrade-list">
+              <div class="upgrade">
+                <div class="upgrade-icon">💦</div><div class="upgrade-info"><b>Suv purkagich</b><small>Fermer tezroq harakatlanadi</small><span id="speedLevel">Daraja 0</span></div>
+                <button class="buy-btn" data-upgrade="speed"><b>45</b><small>🪙 Olish</small></button>
+              </div>
+              <div class="upgrade">
+                <div class="upgrade-icon">🪤</div><div class="upgrade-info"><b>Yumshoq tuzoq</b><small>Tulkini qisqa sekinlatadi</small><span id="trapLevel">Daraja 0</span></div>
+                <button class="buy-btn" data-upgrade="trap"><b>65</b><small>🪙 Olish</small></button>
+              </div>
+              <div class="upgrade">
+                <div class="upgrade-icon">📣</div><div class="upgrade-info"><b>Signal qo‘ng‘iroq</b><small>Fermer ogohlantirish masofasi oshadi</small><span id="alarmLevel">Daraja 0</span></div>
+                <button class="buy-btn" data-upgrade="alarm"><b>80</b><small>🪙 Olish</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel fox-panel">
+            <div class="fox-card-art">🦊</div>
+            <div class="fox-card-text"><b>TULKI RIVOJLANISHI</b><p>Har bosqichda tulki tezroq va ayyorroq bo‘ladi.</p><div class="fox-xp"><span id="foxXp"></span></div><small id="foxNext">Keyingi bosqichda kuchayadi</small></div>
+          </div>
+        </aside>
+      </section>
+      <section class="bottom-note"><span>🌿</span> Maslahat: fermaga chap tomondagi ochiq yo‘lakdan kir. Tovuqni olgach, shu yo‘lakdan qaytib chiq!</section>
+    </main>
+    <footer>FERMER VA TULKI <span>·</span> Kichik ferma, katta sarguzasht.</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
